@@ -150,3 +150,15 @@ alt-shift-h = ['join-with left', 'mode main']
 alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
+
+# Float these apps so AeroSpace doesn't tile or resize them.
+# See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
+# QEMU started from the CLI has no bundle ID, so match on its process name.
+[[on-window-detected]]
+if.app-name-regex-substring = 'qemu'
+# Open at 1.5x VGA text mode's 720x400 (the extra 28 is the title bar).
+run = ['layout floating', '''exec-and-forget osascript -e 'tell application "System Events" to tell (first process whose name contains "qemu") to set size of window 1 to {1080, 628}' ''']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'

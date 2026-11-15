@@ -43,8 +43,26 @@ export CPLUS_INCLUDE_PATH="/opt/homebrew/Cellar/boost/1.89.0/include:$CPLUS_INCL
 # -----------------------------
 
 autoload -Uz colors && colors
+autoload -Uz vcs_info
+setopt PROMPT_SUBST
 
-PROMPT='%F{172}%n%f %F{245}in %F{252}%~%f
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr '*'
+zstyle ':vcs_info:git:*' stagedstr '*'
+zstyle ':vcs_info:git:*' formats '%F{80}(%b)%m%f'
+zstyle ':vcs_info:git+set-message:*' hooks git-dirty
+
+# Adds a single "*" when there are staged or unstaged changes
++vi-git-dirty() {
+  if [[ -n ${hook_com[unstaged]} || -n ${hook_com[staged]} ]]; then
+    hook_com[misc]='*'
+  fi
+}
+
+precmd() { vcs_info }
+
+PROMPT='%F{172}%n@%m%f %F{245}in %F{252}%~%f ${vcs_info_msg_0_}
 %F{172}❯ %f'
 
 # -----------------------------
