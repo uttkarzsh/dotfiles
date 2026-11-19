@@ -11,6 +11,16 @@ return {
 | |_| | |_| |_|   < (_| | |   / /\__ \ | | |  _| | | \ V /| | | | | | |
  \__,_|\__|\__|_|\_\__,_|_|  /___|___/_| |_| (_)_| |_|\_/ |_|_| |_| |_|
       ]]
+      -- "s" restored LazyVim's automatic session; open the named-session picker
+      for _, key in ipairs(opts.dashboard.preset.keys or {}) do
+        if key.key == "s" then
+          key.desc = "Sessions"
+          key.section = nil
+          key.action = function()
+            require("config.sessions").pick()
+          end
+        end
+      end
     end,
   },
 }

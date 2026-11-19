@@ -23,6 +23,10 @@ return {
         TabLine = { fg = "#65737E", bg = "NONE" },
         TabLineFill = { link = "TabLine" },
         TabLineSel = { fg = "#FEFEFE", bg = "NONE" },
+        -- Line under the tab bar (winbar filled with ─, plugins/bufferline.lua):
+        -- same grey as popup borders.
+        WinBar = { fg = "#505050", bg = "NONE" },
+        WinBarNC = { fg = "#505050", bg = "NONE" },
         -- Popups (completion, hover, which-key, :Lazy, ...): transparent like
         -- the editor, with a grey rounded border (vim.o.winborder in
         -- config/options.lua) so they still stand out. Pmenu links NormalFloat.

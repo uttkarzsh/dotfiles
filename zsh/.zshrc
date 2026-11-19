@@ -10,8 +10,9 @@ alias gss="git status --short"
 alias gb="git switch"
 alias gbc="git switch -c"
 alias gl="git log"
-alias cl="claude"
-alias zrc="source ~/.zshrc"
+alias ai="claude"
+alias zshrc="source ~/.zshrc"
+alias pls="sudo"
 
 # -----------------------------
 # NVM

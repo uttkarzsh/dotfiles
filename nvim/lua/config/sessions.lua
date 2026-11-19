@@ -1,11 +1,12 @@
--- Named sessions, on top of LazyVim's automatic per-directory ones (<leader>qs/qS):
---   <leader>qn  save the current session under a name (prompts)
---   <leader>qo  pick a named session: <CR> loads it, <C-d> deletes it
+-- Named sessions, replacing LazyVim's automatic per-directory ones
+-- (persistence.nvim is disabled in plugins/sessions.lua):
+--   <leader>qs  save the current session under a name (prompts)
+--   <leader>qS  pick a named session: <CR> loads it, <C-d> deletes it
+--   <leader>ql  load the most recently used named session
+--   <leader>qd  stop auto-saving the current named session
 --   :SessionSave <name> / :SessionLoad <name>  same thing, Tab completes names
 -- The active named session is re-saved when you quit or switch to another one,
--- so saving once is enough.
--- Kept in their own folder: the <leader>qS picker reads every file in the main
--- sessions folder as an encoded directory path, so it can't open named ones.
+-- so saving once is enough. `s` on the dashboard opens the picker.
 local dir = vim.fn.stdpath("state") .. "/sessions/named/"
 local current ---@type string? name of the named session in use, if any
 
@@ -142,8 +143,30 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
   end,
 })
 
-vim.keymap.set("n", "<leader>qn", prompt_save, { desc = "Save Named Session" })
-vim.keymap.set("n", "<leader>qo", pick, { desc = "Open Named Session" })
+local function load_last()
+  local last = names()[1] -- newest first; auto-save on quit keeps this current
+  if not last then
+    vim.notify("No named sessions yet: <leader>qs saves one")
+  elseif last == current then
+    vim.notify("Already in session '" .. last .. "'")
+  else
+    load(last)
+  end
+end
+
+local function detach()
+  if not current then
+    vim.notify("No named session is active")
+    return
+  end
+  vim.notify("Session '" .. current .. "' won't be saved again unless you save it")
+  current = nil
+end
+
+vim.keymap.set("n", "<leader>qs", prompt_save, { desc = "Save Session" })
+vim.keymap.set("n", "<leader>qS", pick, { desc = "Select Session" })
+vim.keymap.set("n", "<leader>ql", load_last, { desc = "Restore Last Session" })
+vim.keymap.set("n", "<leader>qd", detach, { desc = "Don't Save Current Session" })
 
 local function complete(lead)
   return vim.tbl_filter(function(n)
@@ -156,3 +179,5 @@ end, { nargs = 1, complete = complete, desc = "Save the current session under a 
 vim.api.nvim_create_user_command("SessionLoad", function(o)
   load(o.args)
 end, { nargs = 1, complete = complete, desc = "Load a named session" })
+
+return { pick = pick, save = prompt_save, last = load_last }
