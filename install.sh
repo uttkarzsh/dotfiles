@@ -10,7 +10,7 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-CONFIGS=(nvim kitty aerospace fastfetch)
+CONFIGS=(nvim kitty aerospace fastfetch yazi)
 DRY_RUN=0
 
 usage() {
@@ -101,7 +101,7 @@ fi
 
 # Report (don't install) anything the configs expect.
 missing=()
-for cmd in git nvim rg fd fastfetch magick; do
+for cmd in git nvim rg fd fastfetch magick yazi; do
   command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
 done
 for app in kitty AeroSpace; do

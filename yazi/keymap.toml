@@ -1,0 +1,21 @@
+# Keys that behave like my nvim setup. These are put in front of yazi's
+# defaults, so everything not listed here still works as usual.
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+
+[mgr]
+prepend_keymap = [
+  # neo-tree: l opens whatever is under the cursor, file or folder
+  { on = "l", run = "plugin smart-enter", desc = "Enter the directory, or open the file" },
+  { on = "<Right>", run = "plugin smart-enter", desc = "Enter the directory, or open the file" },
+
+  # LazyVim: Shift-h / Shift-l switch buffers; here they switch tabs
+  { on = "H", run = "tab_switch -1 --relative", desc = "Previous tab" },
+  { on = "L", run = "tab_switch 1 --relative", desc = "Next tab" },
+
+  # Vim's jumplist keys, replacing yazi's own H / L (directory history)
+  { on = "<C-o>", run = "back", desc = "Back to previous directory" },
+  { on = "<C-i>", run = "forward", desc = "Forward to next directory" },
+
+  # neo-tree: Y copies the path (X still cancels a yank)
+  { on = "Y", run = "copy path", desc = "Copy path to clipboard" },
+]

@@ -1,0 +1,12 @@
+# Only what differs from yazi's defaults.
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[mgr]
+# Narrow parent column, like the 20-column neo-tree sidebar
+ratio = [1, 3, 4]
+# neo-tree shows dotfiles too (dimmed, see theme.toml)
+show_hidden = true
+
+[opener]
+# $EDITOR isn't set in .zshrc, so yazi would fall back to vi
+edit = [{ run = "nvim %s", desc = "Neovim", for = "unix", block = true }]

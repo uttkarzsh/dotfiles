@@ -1,7 +1,7 @@
 -- Named sessions, replacing LazyVim's automatic per-directory ones
 -- (persistence.nvim is disabled in plugins/sessions.lua):
---   <leader>qs  save the current session under a name (prompts)
---   <leader>qS  pick a named session: <CR> loads it, <C-d> deletes it
+--   <leader>qs  pick a named session: <CR> loads it, <C-d> deletes it
+--   <leader>qS  save the current session under a name (prompts)
 --   <leader>ql  load the most recently used named session
 --   <leader>qd  stop auto-saving the current named session
 --   :SessionSave <name> / :SessionLoad <name>  same thing, Tab completes names
@@ -92,7 +92,7 @@ end
 
 local function pick()
   if #names() == 0 then
-    vim.notify("No named sessions yet: <leader>qn saves one")
+    vim.notify("No named sessions yet: <leader>qS saves one")
     return
   end
   local actions = require("telescope.actions")
@@ -146,7 +146,7 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 local function load_last()
   local last = names()[1] -- newest first; auto-save on quit keeps this current
   if not last then
-    vim.notify("No named sessions yet: <leader>qs saves one")
+    vim.notify("No named sessions yet: <leader>qS saves one")
   elseif last == current then
     vim.notify("Already in session '" .. last .. "'")
   else
@@ -163,8 +163,8 @@ local function detach()
   current = nil
 end
 
-vim.keymap.set("n", "<leader>qs", prompt_save, { desc = "Save Session" })
-vim.keymap.set("n", "<leader>qS", pick, { desc = "Select Session" })
+vim.keymap.set("n", "<leader>qs", pick, { desc = "Select Session" })
+vim.keymap.set("n", "<leader>qS", prompt_save, { desc = "Save Session" })
 vim.keymap.set("n", "<leader>ql", load_last, { desc = "Restore Last Session" })
 vim.keymap.set("n", "<leader>qd", detach, { desc = "Don't Save Current Session" })
 

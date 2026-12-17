@@ -1,0 +1,139 @@
+# Vesper, matching nvim/lua/plugins/colorscheme.lua: transparent backgrounds,
+# grey #505050 borders, teal folders, peach accents, faint current line.
+# Hex values are the ones nvim actually ends up using.
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+[mgr]
+cwd = { fg = "#A0A0A0", italic = true, bold = true } # NeoTreeRootName
+
+find_keyword = { fg = "#232323", bg = "#E7BC99" } # Search
+find_position = { fg = "#65737E", bg = "reset", italic = true }
+symlink_target = { fg = "#65737E", italic = true }
+
+marker_copied = { fg = "#82D9C2", bg = "#82D9C2" }
+marker_cut = { fg = "#FF8080", bg = "#FF8080" }
+marker_marked = { fg = "#65737E", bg = "#65737E" }
+marker_selected = { fg = "#FFCFA8", bg = "#FFCFA8" }
+
+count_copied = { fg = "#101010", bg = "#82D9C2" }
+count_cut = { fg = "#101010", bg = "#FF8080" }
+count_selected = { fg = "#101010", bg = "#FFCFA8" }
+
+border_symbol = "│"
+border_style = { fg = "#505050" }
+
+# Colours for code previews
+syntect_theme = "~/.config/yazi/vesper.tmTheme"
+
+# Transparent, like bufferline
+[tabs]
+active = { fg = "#FEFEFE", bg = "reset", bold = true }
+inactive = { fg = "#65737E", bg = "reset" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+# Same colours as the lualine mode block
+[mode]
+normal_main = { fg = "#101010", bg = "#FFCFA8", bold = true }
+normal_alt = { fg = "#A0A0A0", bg = "reset" }
+select_main = { fg = "#101010", bg = "#82D9C2", bold = true }
+select_alt = { fg = "#A0A0A0", bg = "reset" }
+unset_main = { fg = "#101010", bg = "#FF8080", bold = true }
+unset_alt = { fg = "#A0A0A0", bg = "reset" }
+
+# The hovered file: nvim's CursorLine
+[indicator]
+current = { bg = "#1C1C1C", bold = true }
+parent = { bg = "#1C1C1C" }
+preview = { bg = "#1C1C1C" }
+padding = { open = "█", close = "█" } # solid, so the bar spans the whole column
+
+[status]
+sep_left = { open = "", close = "\uE0B0" }
+sep_right = { open = "\uE0B2", close = "" }
+perm_sep = { fg = "#505050" }
+perm_type = { fg = "#82D9C2" }
+perm_read = { fg = "#A0A0A0" }
+perm_write = { fg = "#FFCFA8" }
+perm_exec = { fg = "#82D9C2" }
+progress_label = { fg = "#CCCCCC", bold = true }
+progress_normal = { fg = "#82D9C2", bg = "#1C1C1C" }
+progress_error = { fg = "#FF8080", bg = "#1C1C1C" }
+
+# The key hint panel: which-key
+[which]
+mask = { bg = "reset" }
+cand = { fg = "#FFCFA8" }
+rest = { fg = "#65737E" }
+desc = { fg = "#CCCCCC" }
+separator_style = { fg = "#505050" }
+
+[confirm]
+border = { fg = "#505050" }
+title = { fg = "#CCCCCC" }
+btn_yes = { fg = "#101010", bg = "#FFCFA8", bold = true }
+btn_no = { fg = "#A0A0A0" }
+
+[spot]
+border = { fg = "#505050" }
+title = { fg = "#CCCCCC" }
+tbl_col = { fg = "#82D9C2" }
+tbl_cell = { fg = "#FFCFA8", bg = "#1C1C1C" }
+
+[notify]
+title_info = { fg = "#99FFE4" }
+title_warn = { fg = "#FFC799" }
+title_error = { fg = "#FF8080" }
+
+[pick]
+border = { fg = "#505050" }
+active = { fg = "#FFCFA8", bold = true }
+inactive = { fg = "#A0A0A0" }
+
+[input]
+border = { fg = "#505050" }
+title = { fg = "#CCCCCC" }
+value = { fg = "#CCCCCC" }
+selected = { bg = "#656565" } # Visual
+
+[cmp]
+border = { fg = "#505050" }
+active = { fg = "#FFCFA8", bg = "#1C1C1C" }
+inactive = { fg = "#A0A0A0" }
+
+[tasks]
+border = { fg = "#505050" }
+title = { fg = "#CCCCCC" }
+hovered = { fg = "#FFCFA8", bold = true }
+
+[help]
+on = { fg = "#FFCFA8" }
+run = { fg = "#65737E" }
+desc = { fg = "#CCCCCC" }
+hovered = { bg = "#1C1C1C", bold = true }
+footer = { fg = "#101010", bg = "#FFCFA8" }
+
+# neo-tree colours names by kind only: teal folders, grey files, dim dotfiles
+[filetype]
+rules = [
+  { url = "*", is = "orphan", fg = "#FF8080" },
+  { url = "*", is = "dummy", fg = "#FF8080" },
+  { url = "*/", is = "dummy", fg = "#FF8080" },
+  { url = "**/.*", fg = "#626262" },
+  { url = "**/.*/", fg = "#626262" },
+  { url = "*/", fg = "#82D9C2" },
+  { url = "*", fg = "#CCCCCC" },
+]
+
+# Same as nvim/lua/plugins/neotree.lua: arrows for folders, no file icons.
+# The hovered folder is the one open in the preview, so it gets the open arrow.
+[icon]
+globs = []
+dirs = []
+files = []
+exts = []
+conds = [
+  { if = "dir & hovered", text = "▾", fg = "#82D9C2" },
+  { if = "dir", text = "▸", fg = "#82D9C2" },
+  { if = "!dir", text = " " },
+]

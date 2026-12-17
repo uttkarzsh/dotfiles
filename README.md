@@ -19,6 +19,7 @@ Minimal macOS setup built around a clean terminal workflow and keyboard-driven n
 - WM: Aerospace
 - Terminal: Kitty
 - Editor: Neovim
+- File manager: yazi
 - Browser: Zen Browser
 - Shell: zsh
 - Fetch: fastfetch
@@ -36,6 +37,7 @@ Most folders in this repo are configs that live in `~/.config/<name>`.
 | `kitty/`     | `~/.config/kitty`       |
 | `aerospace/` | `~/.config/aerospace`   |
 | `fastfetch/` | `~/.config/fastfetch`   |
+| `yazi/`      | `~/.config/yazi`        |
 | `zsh/.zshrc` | `~/.zshrc`              |
 
 ```sh
@@ -52,8 +54,8 @@ What it does:
 - Appends the zsh prompt (`user in ~/path` + `❯` on the next line) to
   `~/.zshrc`, once.
 - Lists anything it expects but can't find (Neovim, ripgrep, fd, fastfetch,
-  kitty, AeroSpace, JetBrainsMono Nerd Font). It doesn't install them; get
+  yazi, kitty, AeroSpace, JetBrainsMono Nerd Font). It doesn't install them; get
   them with Homebrew, e.g.
-  `brew install neovim ripgrep fd fastfetch && brew install --cask kitty nikitabobko/tap/aerospace font-jetbrains-mono-nerd-font`.
+  `brew install neovim ripgrep fd fastfetch yazi && brew install --cask kitty nikitabobko/tap/aerospace font-jetbrains-mono-nerd-font`.
 
 Open `nvim` once afterwards and let lazy.nvim install the plugins.
